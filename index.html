@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGT University - Student Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- LOGIN PAGE -->
+    <div class="login-page" id="loginPage">
+        <div class="login-container">
+            <div class="university-header">
+                <div class="login-banner-wrap" aria-label="SGT NAAC Banner">
+                    <img src="assets/naac-a-plus.jpeg" alt="SGT University NAAC A Plus Banner" class="login-banner-img" onerror="this.style.display='none'">
+                </div>
+                <div class="login-address-block">
+                    <h2>SGT University</h2>
+                    <p class="address-main">Budhera, Gurugram-Badli Road, Gurugram- 122505,</p>
+                    <p class="address-sub">Haryana, India.</p>
+                </div>
+            </div>
+
+            <div class="login-form-container">
+                <h3>Sign In</h3>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label>User Name</label>
+                        <div class="input-wrapper">
+                            <input type="text" placeholder="230617010" id="username" value="230617010">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Password</label>
+                        <div class="input-wrapper">
+                            <input type="password" placeholder="••••••••" id="password" value="password">
+                            <i class="fas fa-eye-slash"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="captcha-row captcha-entry-row">
+                            <button type="button" class="captcha-refresh" aria-label="Reload Captcha" title="Reload Captcha">
+                                <i class="fas fa-rotate-right"></i>
+                            </button>
+                            <div class="captcha-text">8 7 1 0</div>
+                            <input type="text" placeholder="Captcha" id="captcha">
+                        </div>
+                    </div>
+
+                    <div class="form-group checkbox">
+                        <input type="checkbox" id="rememberMe">
+                        <label for="rememberMe">Remember Me</label>
+                    </div>
+
+                    <button type="button" class="signin-btn" onclick="handleLogin()">Sign In</button>
+                </form>
+
+                <div class="forgot-link">
+                    <a href="#">Forgot Password / UserName</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DASHBOARD PAGE -->
+    <div class="mobile-container" id="dashboardPage">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-sgt-logo" aria-label="SGT Logo">
+                    <img src="assets/sgt-logo.jpeg" alt="SGT Logo" class="mini-logo-img" onerror="this.style.display='none'; this.parentElement.classList.add('fallback')">
+                </div>
+                <div class="search-bar" id="searchBar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="search">
+                </div>
+                <div class="header-icons">
+                    <button class="icon-btn app-launcher-btn" aria-label="App Launcher">
+                        <div class="app-launcher-icon">
+                            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                        </div>
+                    </button>
+                    <button class="icon-btn profile-btn" id="profileBtn" aria-label="Profile">
+                        <div class="profile-avatar">
+                            <img src="assets/WhatsApp Image 2026-04-08 at 21.37.52.jpeg" alt="Student Profile" class="profile-img" onerror="this.style.display='none'; this.parentElement.classList.add('fallback')">
+                        </div>
+                    </button>
+                    <button class="icon-btn menu-btn" id="menuToggle" aria-label="Open Menu" title="Open Menu">
+                        <span class="menu-lines"><span></span><span></span><span></span></span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Profile Popup -->
+        <div class="profile-popup" id="profilePopup">
+            <div class="popup-profile-section">
+                <div class="popup-avatar">
+                    <img src="assets/WhatsApp Image 2026-04-08 at 21.37.52.jpeg" alt="Student Profile" class="popup-profile-img" onerror="this.style.display='none'; this.parentElement.classList.add('fallback')">
+                </div>
+                <div class="popup-name">Welcome KARTIK RATURI</div>
+            </div>
+            <div class="popup-menu-items">
+                <div class="popup-menu-item"><i class="fas fa-user"></i> User Profile</div>
+                <div class="popup-menu-item"><i class="fas fa-home"></i> Home</div>
+                <div class="popup-actions">
+                    <button class="popup-action-btn" aria-label="Change Password" title="Change Password"><i class="fas fa-key"></i></button>
+                    <button class="popup-action-btn logout" aria-label="Logout" title="Logout"><i class="fas fa-power-off"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="profile-popup-overlay" id="profilePopupOverlay"></div>
+
+        <!-- Side Menu -->
+        <nav class="side-menu" id="sideMenu">
+            <div class="side-menu-topbar">
+                <div class="header-sgt-logo" aria-label="SGT Logo">
+                    <img src="assets/sgt-logo.jpeg" alt="SGT Logo" class="mini-logo-img" onerror="this.style.display='none'; this.parentElement.classList.add('fallback')">
+                </div>
+                <div class="side-top-search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="search">
+                </div>
+                <button class="icon-btn app-launcher-btn" aria-label="App Launcher">
+                    <div class="app-launcher-icon">
+                        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                    </div>
+                </button>
+                <button class="icon-btn profile-btn" aria-label="Profile">
+                    <div class="profile-avatar">
+                        <img src="assets/WhatsApp Image 2026-04-08 at 21.37.52.jpeg" alt="Student Profile" class="profile-img" onerror="this.style.display='none'; this.parentElement.classList.add('fallback')">
+                    </div>
+                </button>
+                <button class="icon-btn menu-btn" id="closeMenu" aria-label="Close Menu" title="Close Menu">
+                    <span class="menu-lines"><span></span><span></span><span></span></span>
+                </button>
+            </div>
+            <div class="menu-content">
+                <div class="menu-section">
+                    <div class="menu-category">
+                        <span>Academic</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="menu-items always-open">
+                        <div class="menu-item">Student Related</div>
+                        <div class="menu-item">FeedBack</div>
+                        <div class="menu-item">Attendance Management</div>
+                    </div>
+                </div>
+
+                <div class="menu-section">
+                    <div class="menu-category">
+                        <span>Examination</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="menu-items always-open">
+                        <div class="menu-item">Student Related</div>
+                    </div>
+                </div>
+
+                <div class="menu-section">
+                    <div class="menu-category">
+                        <span>Placements</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="menu-items always-open">
+                        <div class="menu-item">Transactions</div>
+                    </div>
+                </div>
+
+                <div class="menu-section">
+                    <div class="menu-category">
+                        <span>Hostel</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="menu-items always-open">
+                        <div class="menu-item">Hostel Gate Pass</div>
+                    </div>
+                </div>
+
+                <div class="menu-section">
+                    <div class="menu-category">
+                        <span>LMS-PEDAGOGY</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="menu-items always-open">
+                        <div class="menu-item">Transactions</div>
+                        <div class="menu-item">View</div>
+                    </div>
+                </div>
+
+                <div class="menu-section">
+                    <div class="menu-category">
+                        <span>Administration</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="menu-items always-open">
+                        <div class="menu-item">Service Request</div>
+                        <div class="menu-item">Grievance Redressal</div>
+                        <div class="menu-item">Transaction</div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Overlay -->
+        <div class="overlay" id="overlay"></div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Content -->
+            <div class="dashboard-cards">
+                <div class="card card-large">
+                    <div class="card-icon metric-icon attendance-icon"><i class="fas fa-percent"></i></div>
+                    <div>
+                        <div class="card-title attendance-value"><span>68.18</span><small>%</small></div>
+                        <div class="card-subtitle">Attendance</div>
+                    </div>
+                </div>
+
+                <div class="card card-medium">
+                    <div class="card-icon metric-icon assignment-icon"><i class="fas fa-list-check"></i></div>
+                    <div>
+                        <div class="card-title">0</div>
+                        <div class="card-subtitle">Assignments</div>
+                    </div>
+                </div>
+
+                <div class="card card-medium">
+                    <div class="card-icon metric-icon announcement-icon"><i class="fas fa-bullhorn"></i></div>
+                    <div>
+                        <div class="card-title">0</div>
+                        <div class="card-subtitle">Announcements</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Attendance Table -->
+            <div class="section-card attendance-panel">
+                <div class="section-header">
+                    <h3>Attendance</h3>
+                    <button class="refresh-btn" aria-label="Refresh Attendance" title="Refresh Attendance"><i class="fas fa-sync-alt"></i></button>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Subject</th>
+                                <th>Lectures</th>
+                                <th>%</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td> </td>
+                                <td> </td>
+                                <td> </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Quick Access -->
+            <div class="section-card quick-access-card">
+                <div class="section-header">
+                    <h3>Quick Access</h3>
+                    <button class="refresh-btn" aria-label="Refresh Quick Access" title="Refresh Quick Access"><i class="fas fa-sync-alt"></i></button>
+                </div>
+                <div class="quick-access-empty"></div>
+            </div>
+
+            <!-- Tasks -->
+            <div class="section-card tasks-card">
+                <div class="section-header">
+                    <h3>Tasks</h3>
+                    <button class="refresh-btn" aria-label="Refresh Tasks" title="Refresh Tasks"><i class="fas fa-sync-alt"></i></button>
+                </div>
+                <div class="tasks-empty"></div>
+            </div>
+
+            <div class="bottom-spacer"></div>
+        </main>
+
+        <div class="floating-actions">
+            <button class="floating-btn" aria-label="Calendar" title="Calendar"><i class="fas fa-calendar"></i></button>
+            <button class="floating-btn" aria-label="Settings" title="Settings"><i class="fas fa-cog"></i></button>
+            <button class="floating-btn" aria-label="Info" title="Info"><i class="fas fa-info-circle"></i></button>
+            <button class="floating-btn" aria-label="Links" title="Links"><i class="fas fa-link"></i></button>
+        </div>
+
+        <button class="pay-online">Pay Online</button>
+
+        <footer class="bottom-copyright">
+            <p>&copy; 2026 <span>MasterSoft.</span> All Rights Reserved.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
